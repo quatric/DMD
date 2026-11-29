@@ -105,3 +105,11 @@ If you prefer to run the raw Python script:
 
 
 
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
