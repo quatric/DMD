@@ -3,6 +3,7 @@ import json
 import re
 import ast
 
+
 class FetchRunner:
     def __init__(self, fetch_content):
         """
@@ -37,23 +38,23 @@ class FetchRunner:
         self.url = url_match.group(1)
 
         # 2. Extract Config Object
-        start_index = content.find('{')
-        end_index = content.rfind('}')
+        start_index = content.find("{")
+        end_index = content.rfind("}")
 
         if start_index == -1 or end_index == -1:
             # No config means simple GET
-            self.options = {'method': 'GET', 'headers': {}}
+            self.options = {"method": "GET", "headers": {}}
             return True
 
-        config_str = content[start_index: end_index + 1]
+        config_str = content[start_index : end_index + 1]
 
         # 3. Clean JS Syntax
-        config_str = re.sub(r'\bnull\b', 'None', config_str)
-        config_str = re.sub(r'\btrue\b', 'True', config_str)
-        config_str = re.sub(r'\bfalse\b', 'False', config_str)
+        config_str = re.sub(r"\bnull\b", "None", config_str)
+        config_str = re.sub(r"\btrue\b", "True", config_str)
+        config_str = re.sub(r"\bfalse\b", "False", config_str)
 
         # 4. Fix Unquoted Keys
-        config_str = re.sub(r'(?m)^\s*([a-zA-Z_]\w*)\s*:', r'"\1":', config_str)
+        config_str = re.sub(r"(?m)^\s*([a-zA-Z_]\w*)\s*:", r'"\1":', config_str)
 
         # 5. Parse to Dictionary
         try:
@@ -65,9 +66,9 @@ class FetchRunner:
 
     def _execute_request(self):
         """Executes the HTTP request using the parsed options."""
-        method = self.options.get('method', 'GET')
-        headers = self.options.get('headers', {})
-        body_raw = self.options.get('body')
+        method = self.options.get("method", "GET")
+        headers = self.options.get("headers", {})
+        body_raw = self.options.get("body")
 
         json_payload = None
         if isinstance(body_raw, str):
@@ -80,13 +81,7 @@ class FetchRunner:
         print(f"Running {method} request to: {self.url}...")
 
         try:
-            response = requests.request(
-                method=method,
-                url=self.url,
-                headers=headers,
-                data=body_raw,
-                json=json_payload
-            )
+            response = requests.request(method=method, url=self.url, headers=headers, data=body_raw, json=json_payload)
             print(f"Status Code: {response.status_code}")
 
             if response.status_code == 200:

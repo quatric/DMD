@@ -39,22 +39,22 @@ class MessageDeleter:
 
         content = self.fetch_content
 
-        start_index = content.find('{')
-        end_index = content.rfind('}')
+        start_index = content.find("{")
+        end_index = content.rfind("}")
 
         if start_index == -1 or end_index == -1:
             print("Error: Could not find config object in fetch command.")
             return False
 
-        config_str = content[start_index: end_index + 1]
-        config_str = re.sub(r'\bnull\b', 'None', config_str)
-        config_str = re.sub(r'\btrue\b', 'True', config_str)
-        config_str = re.sub(r'\bfalse\b', 'False', config_str)
-        config_str = re.sub(r'(?m)^\s*([a-zA-Z_]\w*)\s*:', r'"\1":', config_str)
+        config_str = content[start_index : end_index + 1]
+        config_str = re.sub(r"\bnull\b", "None", config_str)
+        config_str = re.sub(r"\btrue\b", "True", config_str)
+        config_str = re.sub(r"\bfalse\b", "False", config_str)
+        config_str = re.sub(r"(?m)^\s*([a-zA-Z_]\w*)\s*:", r'"\1":', config_str)
 
         try:
             options = ast.literal_eval(config_str)
-            self.headers = options.get('headers', {})
+            self.headers = options.get("headers", {})
             return True
         except Exception as e:
             print(f"Error parsing fetch headers: {e}")
@@ -69,7 +69,7 @@ class MessageDeleter:
         # Support both flat lists and nested lists (from pagination)
         # Discord API usually returns a list of messages directly, or a dict with "messages" key
         if isinstance(self.raw_data, dict):
-            raw_messages = self.raw_data.get('messages', [])
+            raw_messages = self.raw_data.get("messages", [])
         elif isinstance(self.raw_data, list):
             raw_messages = self.raw_data
         else:
@@ -91,9 +91,9 @@ class MessageDeleter:
 
         for index, msg in enumerate(self.messages_to_delete):
             try:
-                message_id = msg.get('id')
-                channel_id = msg.get('channel_id')
-                content = msg.get('content', '[No Content]')
+                message_id = msg.get("id")
+                channel_id = msg.get("channel_id")
+                content = msg.get("content", "[No Content]")
 
                 if not message_id or not channel_id:
                     print(f"Skipping item {index}: Missing ID or Channel ID")
